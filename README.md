@@ -1,6 +1,8 @@
 <h1 align='center'> flowem</h1>
 
-Minimal JAX implementations for a novel method for fitting generative models for latents given only noisy realisations of latents. This code benchmarks this algorithm against existing methods on simple 2D datasets (e.g. spiral, moons, and circles). All methods learn an unconditional distribution from fixed noisy observations (i.e. we're not generating unrealistic amounts of noisy data during training).
+Minimal JAX implementations for a novel method for fitting generative models for latents given only noisy realisations of latents (i.e. density deconvolution). 
+
+This code benchmarks this algorithm against existing methods on simple 2D datasets (e.g. spiral, moons, and circles). All methods learn an unconditional distribution from fixed noisy observations (i.e. we're not generating unrealistic amounts of noisy data during training).
 
 <p align="center">
   <picture>
@@ -14,9 +16,9 @@ Minimal JAX implementations for a novel method for fitting generative models for
 
 Roughly speaking, these deconvolution methods train two models in an expectation-maximisation loop; a **posterior** generates possible clean points conditioned on a noisy observation. A **prior** generates clean points without an observation.  A **velocity teacher** moves points along an ODE and a **flow map** learns to jump between points on that teacher's trajectory. 
 
-## What differs between methods
+### What differs between methods (in the plot above)
 
-| Figure label | conditioning inputs | Prior used during EM | Final generative model |
+| Figure label (above) | Conditional inputs | Prior used during EM | Final generative model |
 |---|---|---|---|
 | Flow map EM (new) | residual `(x-y)/sigma` | an unconditional map refitted each round | distilled map |
 | Flow matching DiffEM | clean position `x` | posterior samples of the clean latents | unconditional velocity fitted once |
@@ -55,7 +57,7 @@ residual transport; it does not implement the talk's test-time reward-gradient
 guidance equation. No exact-EM convergence guarantee is claimed. -->
 
 
-## Installation
+### Installation
 
 [Install uv](https://docs.astral.sh/uv/getting-started/installation/) if needed.
 The project requires Python 3.11 or newer. From the project root (the directory
@@ -72,7 +74,7 @@ unconditional flow map refitted each EM round. The notebook contains the image
 model and EM loop and reuses the shared fitting code. Set `quick_run=True` for a
 small pipeline check; the full settings are intended for a GPU.
 
-## Code setup 
+### Code setup 
 
 ```text
 flowem/
@@ -122,7 +124,7 @@ generated_samples = sample_clean_distribution(
 )
 ``` -->
 
-## Citations
+### Citations
 
 ```bibtex
 @misc{hosseintabar2025diffem,
