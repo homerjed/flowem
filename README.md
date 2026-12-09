@@ -14,7 +14,7 @@ This code benchmarks this algorithm against existing methods on simple 2D datase
   <em> A plot showing different density deconvolution methods on a simple 2D spiral dataset. A finite and fixed noisy set of data is shown in yellow, which draws latents from the ground-truth PDF (black, background) and adds isotropic Gaussian noise to the latents. The samples drawn from the novel flow map based method (shown in red), which outperforms the existing methods (blue), even when updated with flow map architectures (green). </em>
 </p>
 
-Roughly speaking, these deconvolution methods train two models in an expectation-maximisation loop; a **posterior** generates possible clean points conditioned on a noisy observation. A **prior** generates clean points without an observation.  A **velocity teacher** moves points along an ODE and a **flow map** learns to jump between points on that teacher's trajectory. 
+Roughly speaking, these deconvolution methods train two models in an expectation-maximisation loop. First, a **posterior** generates possible clean points conditioned on a noisy observation. Second, a **prior** generates clean points without an observation.  A velocity teacher moves points along an ODE and a flow map learns to jump between points on that teacher's trajectory. 
 
 ### What differs between methods (in the plot above)
 
