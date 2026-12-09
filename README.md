@@ -16,11 +16,11 @@ Roughly speaking, these deconvolution methods train two models in an expectation
 
 ## What differs between methods
 
-| Figure label | Conditional coordinates | Prior used during EM | Final generator |
+| Figure label | conditioning inputs | Prior used during EM | Final generative model |
 |---|---|---|---|
 | Flow map EM (new) | residual `(x-y)/sigma` | an unconditional map refitted each round | distilled map |
-| Flow matching DiffEM | clean position `x` | empirical reconstruction pool | unconditional velocity fitted once |
-| Flow map DiffEM | clean position `x` | empirical reconstruction pool | velocity fitted once, then distilled |
+| Flow matching DiffEM | clean position `x` | posterior samples of the clean latents | unconditional velocity fitted once |
+| Flow map DiffEM | clean position `x` | posterior samples of the clean latents | velocity fitted once, then distilled |
 
 DiffEM draws fresh corruption inside each training minibatch. Flow-map EM draws
 a synthetic paired dataset from its current prior once per round. DiffEM teachers
@@ -55,7 +55,7 @@ residual transport; it does not implement the talk's test-time reward-gradient
 guidance equation. No exact-EM convergence guarantee is claimed. -->
 
 
-## Install and run with uv
+## Installation
 
 [Install uv](https://docs.astral.sh/uv/getting-started/installation/) if needed.
 The project requires Python 3.11 or newer. From the project root (the directory
@@ -72,7 +72,7 @@ unconditional flow map refitted each EM round. The notebook contains the image
 model and EM loop and reuses the shared fitting code. Set `quick_run=True` for a
 small pipeline check; the full settings are intended for a GPU.
 
-## Library
+## Code setup 
 
 ```text
 flowem/

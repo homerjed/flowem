@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowem"
+version = "0.1.0"
+description = "Minimal 2D flow-matching and distilled-flow-map EM experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jax>=0.8.1",
+    "equinox>=0.13.2",
+    "optax>=0.2.6",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4", "ipykernel>=6"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flowem*"]
